@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lead Form</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* Background */
+.bg {
+  background: url('clg.jpeg') no-repeat center/cover;
+  height: 100vh;
+  filter: blur(3px) brightness(0.7);
+}
+
+/* Overlay */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Card */
+.card {
+  background: #fff;
+  width: 90%;
+  max-width: 360px;
+  border-radius: 20px;
+  padding: 20px;
+  text-align: center;
+  position: relative;
+  animation: popup 0.4s ease;
+}
+
+@keyframes popup {
+  from {transform: translateY(50px); opacity: 0;}
+  to {transform: translateY(0); opacity: 1;}
+}
+
+/* Logo */
+.logo {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #fff;
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.logo img {
+  width: 40px;
+}
+
+/* Close */
+.close {
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Heading */
+.card h2 {
+  margin-top: 40px;
+  font-size: 20px;
+}
+
+/* Input */
+.input-box {
+  background: #f1f1f1;
+  border-radius: 12px;
+  padding: 12px;
+  margin: 10px 0;
+  text-align: left;
+}
+
+.input-box label {
+  font-size: 12px;
+  color: gray;
+}
+
+.input-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 15px;
+}
+
+/* Button */
+.btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(45deg, #4a5cf1, #6c7bff);
+  border: none;
+  color: white;
+  font-size: 16px;
+  border-radius: 12px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+/* Button Loading */
+.btn.loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* Instagram Button */
+.ig-btn {
+  display: block;
+  text-align: center;
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: bold;
+  color: white;
+  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+}
+
+/* Success Message */
+.success-box {
+  display: none;
+  background: #eaf4ff;
+  padding: 12px;
+  border-radius: 10px;
+  margin-top: 10px;
+  font-size: 14px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(10px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="overlay" id="popup">
+
+  <div class="card">
+
+    <div class="close" onclick="closeForm()">×</div>
+
+    <div class="logo">
+      <img src="logo.jpeg">
+    </div>
+
+    <h2>Help us connect by sharing your info</h2>
+
+    <div class="input-box">
+      <label>Full name</label>
+      <input type="text" id="name" placeholder="Enter your name">
+    </div>
+
+    <div class="input-box">
+      <label>Email</label>
+      <input type="email" id="email" placeholder="Enter your email">
+    </div>
+
+    <button class="btn" onclick="submitForm()">Continue</button>
+
+    <a href="https://ig.me/m/regalcollegemahad" target="_blank" class="ig-btn">
+      📩 Chat on Instagram
+    </a>
+
+    <div id="successMsg" class="success-box">
+      ✅ Message copied!<br>Paste it in Instagram chat
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function closeForm() {
+  document.getElementById("popup").style.display = "none";
+}
+
+function submitForm() {
+  const btn = document.querySelector(".btn");
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+
+  if (!name || !email) {
+    alert("Please fill all details");
+    return;
+  }
+
+  const message = `Hi, my name is ${name} and my email is ${email}. I want more details.`;
+
+  // Loading effect
+  btn.classList.add("loading");
+  btn.innerText = "Please wait...";
+
+  // Copy message
+  navigator.clipboard.writeText(message);
+
+  // Show success UI
+  document.getElementById("successMsg").style.display = "block";
+
+  // Open Instagram
+  setTimeout(() => {
+    window.open("https://ig.me/m/regalcollegemahad", "_blank");
+
+    btn.classList.remove("loading");
+    btn.innerText = "Continue";
+  }, 1500);
+}
+</script>
+
+</body>
+</html>
